@@ -1,0 +1,15 @@
+.env
+.env.*
+/data/*.sqlite
+/uploads/
+*.log
+*.tmp
+
+# Superseded portfolio exports
+/Django_Girls_SL_Final_Project_Portfolio.pdf
+/Django_Girls_SL_Final_Project_Portfolio.pptx
+/PCTIH_Final_Project_Portfolio.pdf
+/PCTIH_Final_Project_Portfolio.pptx
+/PCTIH_Portfolio_Source.html
+/create_portfolio.py
+/create_portfolio_pdf.py
