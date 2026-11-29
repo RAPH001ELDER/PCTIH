@@ -21,3 +21,8 @@ Never use these credentials outside a local demonstration environment.
 
 ## Production configuration
 Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS` environment variables before deployment.
+
+## Deploying to Vercel
+Vercel uses its Container Runtime (currently beta) to run the included PHP/Apache `Dockerfile`. Import this repository into Vercel and select the Container framework if prompted. Configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS` in the Vercel project's Production environment; the MySQL server must accept connections from Vercel. Import `database/schema.sql` into that database before serving requests. Sessions use the MySQL `pctih_sessions` table so they are not tied to an individual container's filesystem.
+
+Vercel's container filesystem is not a persistent file store. Profile image uploads are therefore not durable across container replacement; use a persistent object-storage service before relying on profile uploads in production. Do not deploy the bundled demonstration accounts as production credentials.

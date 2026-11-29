@@ -1,9 +1,17 @@
 <?php
 declare(strict_types=1);
-session_start();
 require_once __DIR__ . '/database.php';
 
 $db = database();
+if ($db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') {
+    require_once __DIR__ . '/DatabaseSessionHandler.php';
+    if (!session_set_save_handler(new DatabaseSessionHandler($db, (int)ini_get('session.gc_maxlifetime')), true)) {
+        throw new RuntimeException('Unable to configure database-backed sessions.');
+    }
+}
+if (!session_start()) {
+    throw new RuntimeException('Unable to start the session.');
+}
 
 function e($value): string { return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'); }
 function baseUrl(): string { return rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/'); }

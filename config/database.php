@@ -15,6 +15,9 @@ function database(): PDO {
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         ]);
     } catch (PDOException $e) {
+        if (getenv('VERCEL') || getenv('VERCEL_ENV')) {
+            throw $e;
+        }
         $dataDir = dirname(__DIR__) . '/data';
         if (!is_dir($dataDir)) mkdir($dataDir, 0777, true);
         $pdo = new PDO('sqlite:' . $dataDir . '/djangogirls.sqlite', null, null, [

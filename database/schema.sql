@@ -112,6 +112,13 @@ CREATE TABLE notifications (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+CREATE TABLE pctih_sessions (
+  session_id VARCHAR(128) NOT NULL PRIMARY KEY,
+  session_data MEDIUMBLOB NOT NULL,
+  last_activity INT UNSIGNED NOT NULL,
+  INDEX idx_pctih_sessions_activity (last_activity)
+) ENGINE=InnoDB;
+
 CREATE TABLE contact_messages (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(120) NOT NULL,
