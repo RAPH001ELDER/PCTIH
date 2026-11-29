@@ -20,7 +20,7 @@ The application tries MySQL first using the default XAMPP credentials (`root`, e
 Never use these credentials outside a local demonstration environment.
 
 ## Production configuration
-Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS` environment variables before deployment.
+Set `DATABASE_URL` to a MySQL connection URL, or set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS` before deployment.
 
 ## Deploying to Vercel
 Vercel uses its Container Runtime (currently beta) to run the included PHP/Apache `Dockerfile`. Import this repository into Vercel and select the Container framework if prompted. Configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS` in the Vercel project's Production environment; the MySQL server must accept connections from Vercel. Import `database/schema.sql` into that database before serving requests. Sessions use the MySQL `pctih_sessions` table so they are not tied to an individual container's filesystem.
