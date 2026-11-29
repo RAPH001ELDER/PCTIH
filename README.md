@@ -1,7 +1,7 @@
 # People's Choice Technology & Innovation Hub (PCTIH)
 
 ## Requirements
-- PHP 8.1 or newer
+- PHP 8.1 or newer with `mbstring` and PDO MySQL or SQLite support
 - MySQL 5.7+ or MariaDB, or PHP SQLite for local fallback
 - XAMPP/Apache
 
