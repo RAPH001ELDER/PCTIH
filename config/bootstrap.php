@@ -1,12 +1,41 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/database.php';
 
-$db = database();
-if ($db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') {
-    require_once __DIR__ . '/DatabaseSessionHandler.php';
-    if (!session_set_save_handler(new DatabaseSessionHandler($db, (int)ini_get('session.gc_maxlifetime')), true)) {
-        throw new RuntimeException('Unable to configure database-backed sessions.');
+function firebase_backend_enabled(): bool
+{
+    return strtolower((string)getenv('PCTIH_DATA_BACKEND')) === 'firebase';
+}
+
+if (firebase_backend_enabled()) {
+    require_once __DIR__ . '/firestore_repository.php';
+    require_once __DIR__ . '/FirestoreSessionHandler.php';
+    if (!session_set_save_handler(
+        new FirestoreSessionHandler(firestore_store(), (int)ini_get('session.gc_maxlifetime')),
+        true
+    )) {
+        throw new RuntimeException('Unable to configure Firestore-backed sessions.');
+    }
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    session_name('pctih_session');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => (
+            ($_SERVER['HTTPS'] ?? '') === 'on'
+            || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'
+        ),
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+} else {
+    require_once __DIR__ . '/database.php';
+    $db = database();
+    if ($db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') {
+        require_once __DIR__ . '/DatabaseSessionHandler.php';
+        if (!session_set_save_handler(new DatabaseSessionHandler($db, (int)ini_get('session.gc_maxlifetime')), true)) {
+            throw new RuntimeException('Unable to configure database-backed sessions.');
+        }
     }
 }
 if (!session_start()) {
@@ -108,6 +137,6 @@ function init_database(PDO $db): void {
         $db->prepare("INSERT INTO discussions(user_id,title,body,category) VALUES(?,?,?,?)")->execute([$memberId,'Welcome to the community','Hello everyone! I am excited to learn web development and meet mentors in Sierra Leone.','Introductions']);
     }
 }
-if ($db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite') {
+if (!firebase_backend_enabled() && $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite') {
     init_database($db);
 }

@@ -1,5 +1,8 @@
 .env
 .env.*
+/vendor/
+/serviceAccount*.json
+/firebase-adminsdk*.json
 /data/*.sqlite
 /uploads/
 *.log

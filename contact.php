@@ -3,7 +3,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  csrf_validate();
  $name=trim($_POST['name']??'');$email=trim($_POST['email']??'');$subject=trim($_POST['subject']??'');$message=trim($_POST['message']??'');
  if($name&&filter_var($email,FILTER_VALIDATE_EMAIL)&&$message){
-  $db->prepare("INSERT INTO contact_messages(name,email,subject,message) VALUES(?,?,?,?)")->execute([$name,$email,$subject,$message]);$success=true;
+  if(firebase_backend_enabled()){firestore_create('contact_messages',['name'=>$name,'email'=>$email,'subject'=>$subject,'message'=>$message,'created_at'=>gmdate('c')]);}else{$db->prepare("INSERT INTO contact_messages(name,email,subject,message) VALUES(?,?,?,?)")->execute([$name,$email,$subject,$message]);}$success=true;
  }
 }
 ?>

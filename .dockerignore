@@ -1,6 +1,7 @@
 .git
 .env
 .env.*
+vendor/
 data/*.sqlite
 uploads/
 *.pdf
