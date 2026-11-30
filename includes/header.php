@@ -18,8 +18,7 @@ $current = basename($_SERVER['PHP_SELF']);
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="/index.php" aria-label="People's Choice Technology and Innovation Hub home">
-      <span class="brand-mark">P</span>
-      <span>People's Choice <strong>PCTIH</strong></span>
+      <img class="brand-logo" src="/assets/images/pctih-logo.png" alt="">
     </a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="main-nav" aria-label="Main navigation">

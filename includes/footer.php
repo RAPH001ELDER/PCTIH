@@ -1,7 +1,7 @@
 <footer class="footer">
   <div class="container footer-grid">
     <div>
-      <a class="brand footer-brand" href="/index.php"><span class="brand-mark">P</span><span>People's Choice <strong>PCTIH</strong></span></a>
+      <a class="brand footer-brand" href="/index.php" aria-label="People's Choice Technology and Innovation Hub home"><img class="brand-logo" src="/assets/images/pctih-logo.png" alt=""></a>
       <p>Building the Silicon Valley of Sierra Leone through practical technology education, innovation and digital opportunity.</p>
     </div>
     <div><h3>Explore</h3><a href="/about.php">About us</a><a href="/programmes.php">Programmes</a><a href="/events.php">Events</a></div>
